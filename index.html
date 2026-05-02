@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trousse d'exercices de mathématiques</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <img src="Logo_JMC.png" alt="Logo JMC" class="logo-img" />
+        <span class="logo-text">📐 MathExos</span>
+      </div>
+      <nav>
+        <a href="#accueil" class="nav-link active" data-section="accueil">🏠 Accueil</a>
+        <a href="#exercices" class="nav-link" data-section="exercices">📚 Exercices</a>
+        <a href="#resultats" class="nav-link" data-section="resultats">📊 Résultats</a>
+        <a href="#aide" class="nav-link" data-section="aide">💡 Aide / Formules</a>
+      </nav>
+      <div class="eleve-badge" id="eleve-badge">
+        <span id="eleve-nom-header"></span>
+        <button class="btn-changer" onclick="changerEleve()" title="Changer d'élève">🔄 Changer</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SECTION ACCUEIL ===== -->
+  <section id="accueil" class="section active">
+    <div class="hero">
+      <h1>📐 Trousse d'exercices de mathématiques</h1>
+      <p class="hero-sub">Plateforme interactive pour pratiquer à la maison</p>
+      <p class="hero-desc">Choisis un exercice, réponds aux questions et obtiens ta correction instantanée !</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card" onclick="openExercice(1)">
+        <div class="card-icon">📏</div>
+        <h3>Exercice 1</h3>
+        <p>Conversion d'unités d'aire</p>
+        <span class="card-badge">12 questions</span>
+      </div>
+
+      <div class="card" onclick="openExercice(2)">
+        <div class="card-icon">⚖️</div>
+        <h3>Exercice 2</h3>
+        <p>Comparer des aires</p>
+        <span class="card-badge">8 questions</span>
+      </div>
+
+      <div class="card" onclick="openExercice(3)">
+        <div class="card-icon">🔷</div>
+        <h3>Exercice 3</h3>
+        <p>Aire et périmètre de figures</p>
+        <span class="card-badge">6 figures</span>
+      </div>
+
+      <div class="card" onclick="openExercice(4)">
+        <div class="card-icon">🧩</div>
+        <h3>Exercice 4</h3>
+        <p>Aire d'une figure composée</p>
+        <span class="card-badge">Figure en L</span>
+      </div>
+
+      <div class="card" onclick="openExercice(5)">
+        <div class="card-icon">🌱</div>
+        <h3>Exercice 5</h3>
+        <p>Problème : Potager</p>
+        <span class="card-badge">1 problème</span>
+      </div>
+
+      <div class="card" onclick="openExercice(6)">
+        <div class="card-icon">🔺</div>
+        <h3>Exercice 6</h3>
+        <p>Aire de triangles et losanges</p>
+        <span class="card-badge">4 figures</span>
+      </div>
+
+      <div class="card" onclick="openExercice(7)">
+        <div class="card-icon">📐</div>
+        <h3>Exercice 7</h3>
+        <p>Figures avec conversions d'unités</p>
+        <span class="card-badge">4 figures</span>
+      </div>
+
+      <div class="card" onclick="openExercice(8)">
+        <div class="card-icon">🔷</div>
+        <h3>Exercice 8</h3>
+        <p>Figures composées complexes</p>
+        <span class="card-badge">2 figures</span>
+      </div>
+
+      <div class="card" onclick="openExercice(9)">
+        <div class="card-icon">🧩</div>
+        <h3>Exercice 9</h3>
+        <p>Problème : même périmètre</p>
+        <span class="card-badge">4 questions</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECTION EXERCICES ===== -->
+  <section id="exercices" class="section">
+
+    <!-- Bouton retour -->
+    <div class="back-bar">
+      <button class="btn-back" onclick="showSection('accueil')">← Retour à l'accueil</button>
+      <span id="exercice-titre-top"></span>
+    </div>
+
+    <!-- EXERCICE 1 : Conversion d'unités d'aire -->
+    <div id="exo1" class="exercice-panel" style="display:none">
+      <h2>📏 Exercice 1 – Conversion d'unités d'aire</h2>
+      <p class="consigne">Complète les égalités suivantes.</p>
+      <p class="hint">🔑 Rappel : pour passer d'une unité à la suivante, on multiplie ou divise par <strong>100</strong>.</p>
+
+      <form id="form1">
+        <div class="q-grid-2">
+          <div class="q-row">
+            <label>a) 250 cm² = <input type="number" step="any" class="answer" data-answer="0.025" /> m²</label>
+          </div>
+          <div class="q-row">
+            <label>b) 0,79 m² = <input type="number" step="any" class="answer" data-answer="790000" /> mm²</label>
+          </div>
+          <div class="q-row">
+            <label>c) 35 mm² = <input type="number" step="any" class="answer" data-answer="0.0035" /> dm²</label>
+          </div>
+          <div class="q-row">
+            <label>d) 0,57 km² = <input type="number" step="any" class="answer" data-answer="57" /> hm²</label>
+          </div>
+          <div class="q-row">
+            <label>e) 43 527 dm² = <input type="number" step="any" class="answer" data-answer="0.043527" /> hm²</label>
+          </div>
+          <div class="q-row">
+            <label>f) 1 979 hm² = <input type="number" step="any" class="answer" data-answer="19.79" /> km²</label>
+          </div>
+          <div class="q-row">
+            <label>g) 422 dm² = <input type="number" step="any" class="answer" data-answer="0.0422" /> dam²</label>
+          </div>
+          <div class="q-row">
+            <label>h) 734 hm² = <input type="number" step="any" class="answer" data-answer="734000000" /> dm²</label>
+          </div>
+          <div class="q-row">
+            <label>i) 2 134 000 mm² = <input type="number" step="any" class="answer" data-answer="2.134" /> m²</label>
+          </div>
+          <div class="q-row">
+            <label>j) 8 523 m² = <input type="number" step="any" class="answer" data-answer="85230000" /> cm²</label>
+          </div>
+          <div class="q-row">
+            <label>k) 32,7 km² = <input type="number" step="any" class="answer" data-answer="32700000" /> m²</label>
+          </div>
+          <div class="q-row">
+            <label>l) 0,000 000 879 km² = <input type="number" step="any" class="answer" data-answer="8790" /> cm²</label>
+          </div>
+        </div>
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(1)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(1)">🔁 Recommencer</button>
+      </div>
+      <div id="score1" class="score-display"></div>
+      <div id="feedback1" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 2 : Comparer des aires -->
+    <div id="exo2" class="exercice-panel" style="display:none">
+      <h2>⚖️ Exercice 2 – Comparer des aires</h2>
+      <p class="consigne">Compare les mesures suivantes à l'aide des symboles &lt;, &gt; et =</p>
+
+      <form id="form2">
+        <div class="compare-table">
+
+          <div class="compare-row">
+            <span class="val-label">a)</span>
+            <span class="val-left">5,42 km²</span>
+            <select class="answer" data-answer="=">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">542 hm²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">b)</span>
+            <span class="val-left">635 m²</span>
+            <select class="answer" data-answer=">">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">635 000 cm²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">c)</span>
+            <span class="val-left">5 275 hm²</span>
+            <select class="answer" data-answer=">">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">65 000 dam²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">d)</span>
+            <span class="val-left">0,008 7 dam²</span>
+            <select class="answer" data-answer="<">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">125 dm²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">e)</span>
+            <span class="val-left">325 000 000 mm²</span>
+            <select class="answer" data-answer="<">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">2,1 hm²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">f)</span>
+            <span class="val-left">73,5 cm²</span>
+            <select class="answer" data-answer="=">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">7 350 mm²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">g)</span>
+            <span class="val-left">113 m²</span>
+            <select class="answer" data-answer="<">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">13 985 dm²</span>
+          </div>
+
+          <div class="compare-row">
+            <span class="val-label">h)</span>
+            <span class="val-left">389 km²</span>
+            <select class="answer" data-answer=">">
+              <option value="">—</option>
+              <option value="<">&lt;</option>
+              <option value=">">&gt;</option>
+              <option value="=">=</option>
+            </select>
+            <span class="val-right">38 900 000 m²</span>
+          </div>
+
+        </div>
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(2)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(2)">🔁 Recommencer</button>
+      </div>
+      <div id="score2" class="score-display"></div>
+      <div id="feedback2" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 3 : Aire et périmètre -->
+    <div id="exo3" class="exercice-panel" style="display:none">
+      <h2>🔷 Exercice 3 – Aire et périmètre</h2>
+      <p class="consigne">Trouve l'aire et le périmètre des figures suivantes.</p>
+
+      <form id="form3">
+
+        <div class="figure-block">
+          <h4>a) Rectangle — longueur 7,5 m, largeur 6 m</h4>
+          <label>A = <input type="number" step="any" class="answer" data-answer="45" /> m²</label>
+          <label>P = <input type="number" step="any" class="answer" data-answer="27" /> m</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>b) Carré — côté 6,5 cm</h4>
+          <label>A = <input type="number" step="any" class="answer" data-answer="42.25" /> cm²</label>
+          <label>P = <input type="number" step="any" class="answer" data-answer="26" /> cm</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>c) Parallélogramme — base 3 dm, hauteur 4 dm, côté oblique 4,12 dm</h4>
+          <label>A = <input type="number" step="any" class="answer" data-answer="12" /> dm²</label>
+          <label>P = <input type="number" step="any" class="answer" data-answer="14.24" /> dm</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>d) Parallélogramme — base 4 km, hauteur 3 km, côté oblique 4,24 km</h4>
+          <label>A = <input type="number" step="any" class="answer" data-answer="12" /> km²</label>
+          <label>P = <input type="number" step="any" class="answer" data-answer="16.48" /> km</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>e) Rectangle — longueur 12 dam, largeur 4 dam</h4>
+          <label>A = <input type="number" step="any" class="answer" data-answer="48" /> dam²</label>
+          <label>P = <input type="number" step="any" class="answer" data-answer="32" /> dam</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>f) Carré — côté 6 m</h4>
+          <label>A = <input type="number" step="any" class="answer" data-answer="36" /> m²</label>
+          <label>P = <input type="number" step="any" class="answer" data-answer="24" /> m</label>
+        </div>
+
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(3)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(3)">🔁 Recommencer</button>
+      </div>
+      <div id="score3" class="score-display"></div>
+      <div id="feedback3" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 4 : Figure composée -->
+    <div id="exo4" class="exercice-panel" style="display:none">
+      <h2>🧩 Exercice 4 – Aire de figures composées</h2>
+      <p class="consigne">Détermine l'aire des figures suivantes.</p>
+
+      <div class="hint-box">
+        💡 <strong>Aide :</strong> Décompose la figure en rectangles, calcule l'aire de chacun, puis additionne.
+      </div>
+
+      <form id="form4">
+
+        <!-- Figure a : L horizontal (5cm × 3cm total, moins coin 2cm × 1cm) -->
+        <div class="figure-block">
+          <h4>a) Figure en L</h4>
+          <div class="figure-schema">
+            <svg viewBox="0 0 200 90" width="260" height="117" style="display:block;margin:.5rem 0">
+              <!-- Corps de la figure en L -->
+              <polygon points="10,10 110,10 110,40 160,40 160,80 10,80" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2"/>
+              <!-- Dimensions -->
+              <text x="55" y="7" font-size="11" fill="#3730a3" text-anchor="middle">5 cm</text>
+              <text x="5" y="48" font-size="11" fill="#3730a3" text-anchor="middle">3 cm</text>
+              <text x="185" y="62" font-size="11" fill="#3730a3" text-anchor="middle">2 cm</text>
+              <text x="137" y="37" font-size="11" fill="#3730a3" text-anchor="middle">1 cm</text>
+              <text x="85" y="90" font-size="11" fill="#3730a3" text-anchor="middle">2 cm</text>
+            </svg>
+          </div>
+          <label>A = <input type="number" step="any" class="answer" data-answer="13" /> cm²</label>
+        </div>
+
+        <!-- Figure b : escalier (3 marches, 6dm × 6dm × 14dm) -->
+        <div class="figure-block">
+          <h4>b) Figure en escalier</h4>
+          <div class="figure-schema">
+            <svg viewBox="0 0 280 130" width="320" height="149" style="display:block;margin:.5rem 0">
+              <!-- Escalier 3 marches -->
+              <polygon points="10,10 90,10 90,50 170,50 170,90 250,90 250,120 10,120" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2"/>
+              <!-- Dimensions -->
+              <text x="50" y="8" font-size="11" fill="#3730a3" text-anchor="middle">6 dm</text>
+              <text x="5" y="68" font-size="11" fill="#3730a3" text-anchor="middle">6 dm</text>
+              <text x="130" y="138" font-size="11" fill="#3730a3" text-anchor="middle">14 dm</text>
+            </svg>
+          </div>
+          <label>A = <input type="number" step="any" class="answer" data-answer="60" /> dm²</label>
+        </div>
+
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(4)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(4)">🔁 Recommencer</button>
+      </div>
+      <div id="score4" class="score-display"></div>
+      <div id="feedback4" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 5 : Problème potager -->
+    <div id="exo5" class="exercice-panel" style="display:none">
+      <h2>🌱 Exercice 5 – Problème : le potager</h2>
+
+      <div class="enonce-box">
+        <p>🍅 Maxime veut planter des tomates dans son potager. Il a préparé une section rectangulaire de <strong>0,6 m</strong> de largeur et de <strong>2,4 m</strong> de longueur.</p>
+        <p>Combien de plants de tomates cette section pourra-t-elle contenir si Maxime doit prévoir <strong>900 cm²</strong> pour chaque plant ?</p>
+      </div>
+
+      <div class="hint-box">
+        💡 <strong>Aide :</strong> Convertis les dimensions en cm, calcule l'aire du potager, puis divise par 900 cm².
+      </div>
+
+      <form id="form5">
+        <div class="q-row">
+          <label>Réponse : <input type="number" step="any" class="answer" data-answer="16" /> plants</label>
+        </div>
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(5)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(5)">🔁 Recommencer</button>
+      </div>
+      <div id="score5" class="score-display"></div>
+      <div id="feedback5" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 6 : Aire de triangles et losanges -->
+    <div id="exo6" class="exercice-panel" style="display:none">
+      <h2>🔺 Exercice 6 – Aire de figures</h2>
+      <p class="consigne">Trouve l'aire des figures suivantes.</p>
+
+      <form id="form6">
+
+        <div class="figure-block">
+          <h4>a) Triangle — base 8,4 cm, hauteur 6 cm</h4>
+          <p class="hint-inline">A = (base × hauteur) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="25.2" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>b) Triangle — base 20 cm, hauteur 30 cm (côté oblique 70 cm)</h4>
+          <p class="hint-inline">A = (base × hauteur) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="300" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>c) Losange — diagonale 1 : 4 cm, diagonale 2 : 2 cm (côté 2,24 cm)</h4>
+          <p class="hint-inline">A = (d₁ × d₂) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="4" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>d) Triangle rectangle — les deux côtés de l'angle droit : 4 cm et 4 cm (hypoténuse 5,66 cm)</h4>
+          <p class="hint-inline">A = (base × hauteur) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="8" /> cm²</label>
+        </div>
+
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(6)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(6)">🔁 Recommencer</button>
+      </div>
+      <div id="score6" class="score-display"></div>
+      <div id="feedback6" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 7 : Figures avec conversions d'unités -->
+    <div id="exo7" class="exercice-panel" style="display:none">
+      <h2>📐 Exercice 7 – Aire de figures (avec conversions)</h2>
+      <p class="consigne">Trouve l'aire des figures suivantes. Attention aux unités !</p>
+
+      <form id="form7">
+
+        <div class="figure-block">
+          <h4>a) Triangle — base 0,8 dm, hauteur 60 mm, côté 11,66 cm</h4>
+          <p class="hint-inline">Convertis : 0,8 dm = 8 cm et 60 mm = 6 cm → A = (base × hauteur) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="24" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>b) Parallélogramme — base 4 cm, hauteur 80 mm, côté 20 mm</h4>
+          <p class="hint-inline">Convertis : 80 mm = 8 cm → A = base × hauteur</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="32" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>c) Triangle — base 1,5 hm, hauteur 200 m, côtés 2,236 hm et 20,616 dam</h4>
+          <p class="hint-inline">Convertis : 1,5 hm = 150 m → A = (base × hauteur) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="15000" /> m²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>d) Losange — diagonale 1 : 18 m, diagonale 2 : 120 dm</h4>
+          <p class="hint-inline">Convertis : 120 dm = 12 m → A = (d₁ × d₂) ÷ 2</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="108" /> m²</label>
+        </div>
+
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(7)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(7)">🔁 Recommencer</button>
+      </div>
+      <div id="score7" class="score-display"></div>
+      <div id="feedback7" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 8 : Figures composées complexes -->
+    <div id="exo8" class="exercice-panel" style="display:none">
+      <h2>🔷 Exercice 8 – Aire de figures composées</h2>
+      <p class="consigne">Trouve l'aire des figures suivantes. Décompose chaque figure !</p>
+
+      <form id="form8">
+
+        <div class="figure-block">
+          <h4>a) Forme en V — rectangle 20 cm × 40 cm dont on retire le triangle intérieur (base 20 cm, hauteur 18,9 cm) — côtés 22,4 cm et 31,6 cm visibles</h4>
+          <p class="hint-inline">A = (20 × 40) − (20 × 18,9) ÷ 2 = 800 − 189</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="611" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>b) Rectangle + triangle — rectangle 70 dm × 10 dm, triangle base 70 dm et hauteur 45 dm (côtés 50 dm et 30 dm, hauteur totale 55 dm)</h4>
+          <p class="hint-inline">A = (70 × 10) + (70 × 45) ÷ 2 = 700 + 1 575</p>
+          <label>A = <input type="number" step="any" class="answer" data-answer="2275" /> dm²</label>
+        </div>
+
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(8)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(8)">🔁 Recommencer</button>
+      </div>
+      <div id="score8" class="score-display"></div>
+      <div id="feedback8" class="feedback-list"></div>
+    </div>
+
+    <!-- EXERCICE 9 : Problème carré vs triangle même périmètre -->
+    <div id="exo9" class="exercice-panel" style="display:none">
+      <h2>🧩 Exercice 9 – Problème : même périmètre</h2>
+      <p class="consigne">Le carré (côté 4 cm) et le triangle isocèle (côtés 5 cm, 5 cm, hauteur 4 cm) ont le même périmètre. Quelle figure a la plus grande aire ?</p>
+
+      <form id="form9">
+
+        <div class="figure-block">
+          <h4>1. Calcule l'aire du carré (côté 4 cm)</h4>
+          <p class="hint-inline">A = côté × côté</p>
+          <label>A<sub>carré</sub> = <input type="number" step="any" class="answer" data-answer="16" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>2. Calcule la base du triangle</h4>
+          <p class="hint-inline">Périmètre = 16 cm → base = 16 − 5 − 5</p>
+          <label>base = <input type="number" step="any" class="answer" data-answer="6" /> cm</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>3. Calcule l'aire du triangle (base trouvée, hauteur 4 cm)</h4>
+          <p class="hint-inline">A = (base × hauteur) ÷ 2</p>
+          <label>A<sub>triangle</sub> = <input type="number" step="any" class="answer" data-answer="12" /> cm²</label>
+        </div>
+
+        <div class="figure-block">
+          <h4>4. Quelle figure a la plus grande aire ?</h4>
+          <label>
+            <select class="answer" data-answer="le carré">
+              <option value="">-- Choisis --</option>
+              <option value="le carré">Le carré</option>
+              <option value="le triangle">Le triangle</option>
+              <option value="égales">Elles sont égales</option>
+            </select>
+          </label>
+        </div>
+
+      </form>
+
+      <div class="btn-row">
+        <button class="btn-verify" onclick="verifierExo(9)">✔ Vérifier</button>
+        <button class="btn-reset" onclick="resetExo(9)">🔁 Recommencer</button>
+      </div>
+      <div id="score9" class="score-display"></div>
+      <div id="feedback9" class="feedback-list"></div>
+    </div>
+
+  </section>
+
+  <!-- ===== SECTION RÉSULTATS ===== -->
+  <section id="resultats" class="section">
+    <h2>📊 Mes résultats</h2>
+    <p class="consigne">Retrouve ci-dessous tes scores pour chaque exercice.</p>
+    <div id="resultats-eleve-zone" class="resultats-eleve-zone"></div>
+    <div id="resultats-grid" class="resultats-grid"></div>
+    <div id="score-global" class="score-global"></div>
+    <div id="message-motivant" class="message-motivant"></div>
+    <div class="btn-row" style="margin-top:1.5rem;justify-content:center;gap:1rem;">
+      <button class="btn-verify btn-send" onclick="envoyerResultats()">
+        📤 Envoyer mes résultats au professeur
+      </button>
+      <button class="btn-reset" onclick="effacerScores()">🗑️ Effacer tous les scores</button>
+    </div>
+    <div id="send-status" class="send-status"></div>
+  </section>
+
+  <!-- ===== SECTION AIDE ===== -->
+  <section id="aide" class="section">
+    <h2>💡 Aide / Formules</h2>
+    <p class="consigne">Toutes les formules dont tu as besoin pour réussir les exercices.</p>
+
+    <div class="formules-grid">
+
+      <div class="formule-card">
+        <h3>📏 Conversions d'aire</h3>
+        <div class="conversion-table">
+          <div class="conv-row header-row">
+            <span>mm²</span><span>cm²</span><span>dm²</span><span>m²</span><span>dam²</span><span>hm²</span><span>km²</span>
+          </div>
+          <div class="conv-row arrows-row">
+            <span>→ ÷100 →</span><span>→ ÷100 →</span><span>→ ÷100 →</span><span>→ ÷100 →</span><span>→ ÷100 →</span><span>→ ÷100 →</span>
+          </div>
+          <div class="conv-row arrows-row reverse">
+            <span>← ×100 ←</span><span>← ×100 ←</span><span>← ×100 ←</span><span>← ×100 ←</span><span>← ×100 ←</span><span>← ×100 ←</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formule-card">
+        <h3>🔷 Aire du rectangle</h3>
+        <p class="formule">A = L × l</p>
+        <p>L = longueur, l = largeur</p>
+        <p class="exemple">Ex : 5 cm × 3 cm = 15 cm²</p>
+      </div>
+
+      <div class="formule-card">
+        <h3>🟥 Périmètre du rectangle</h3>
+        <p class="formule">P = 2 × (L + l)</p>
+        <p class="exemple">Ex : 2 × (5 + 3) = 16 cm</p>
+      </div>
+
+      <div class="formule-card">
+        <h3>🟦 Carré</h3>
+        <p class="formule">A = c²</p>
+        <p class="formule">P = 4 × c</p>
+        <p>c = côté</p>
+      </div>
+
+      <div class="formule-card">
+        <h3>🔺 Aire du triangle</h3>
+        <p class="formule">A = (base × hauteur) ÷ 2</p>
+        <p class="exemple">Ex : (8 × 5) ÷ 2 = 20 cm²</p>
+      </div>
+
+      <div class="formule-card">
+        <h3>▱ Aire du parallélogramme</h3>
+        <p class="formule">A = base × hauteur</p>
+        <p class="exemple">Ex : 6 × 4 = 24 cm²</p>
+      </div>
+
+      <div class="formule-card">
+        <h3>💎 Aire du losange</h3>
+        <p class="formule">A = (d₁ × d₂) ÷ 2</p>
+        <p>d₁, d₂ = diagonales</p>
+        <p class="exemple">Ex : (6 × 4) ÷ 2 = 12 cm²</p>
+      </div>
+
+      <div class="formule-card">
+        <h3>🧩 Figure composée</h3>
+        <p>Décompose la figure en formes simples (rectangles, triangles…)</p>
+        <p>Calcule l'aire de chaque partie, puis additionne.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODALE IDENTIFICATION ÉLÈVE ===== -->
+  <div id="modale-eleve" class="modale-overlay">
+    <div class="modale-box">
+      <div class="modale-logo">
+        <img src="Logo_JMC.png" alt="Logo JMC" style="height:60px;width:auto;" />
+      </div>
+      <h2>👋 Bienvenue !</h2>
+      <p class="modale-desc">Identifie-toi avant de commencer les exercices.</p>
+      <form id="form-eleve" onsubmit="validerEleve(event)">
+        <div class="modale-field">
+          <label for="input-prenom">Prénom</label>
+          <input type="text" id="input-prenom" placeholder="ex : Lamia" required autocomplete="off" />
+        </div>
+        <div class="modale-field">
+          <label for="input-nom">Nom</label>
+          <input type="text" id="input-nom" placeholder="ex : Dupont" required autocomplete="off" />
+        </div>
+        <div class="modale-field">
+          <label for="input-classe">Classe</label>
+          <input type="text" id="input-classe" placeholder="ex : 3ème B" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-verify" style="width:100%;margin-top:.5rem">C'est parti ! 🚀</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== TOAST / NOTIFICATION ===== -->
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    <p>© 2026 MathExos — Plateforme éducative pour le secondaire</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
